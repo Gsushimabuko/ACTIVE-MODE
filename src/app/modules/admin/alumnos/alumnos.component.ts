@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { AdminService } from '../../../core/http/admin/admin.service';
 import { ZMatriculaService } from '../../../core/http/z_matricula/z-matricula.service';
 
 @Component({
@@ -12,6 +13,7 @@ export class AlumnosComponent {
   calendario!: any
   calendarioMes!:any
   mesSeleccionado!:string
+  anos = [new Date().getFullYear()]
   loader!:boolean
   fechaBuscada!:string
   diaElegido = 0
@@ -34,16 +36,18 @@ export class AlumnosComponent {
     this.buscarResultadosDia(dia)
   }
 
-  constructor(private matriculadosService: ZMatriculaService){
-    this.cargarCalendario2023();
-    this.cambiarMes({ value: this.nombresMeses[new Date().getMonth()] })
-    
+  constructor(private matriculadosService: ZMatriculaService, adminService: AdminService){
+    this.mesSeleccionado = this.nombresMeses[new Date().getMonth()]
+    this.cambiarAno(this.anos[0])
+    // Los años salen de los periodos creados; el actual siempre está.
+    adminService.periodos().subscribe((periodos) => {
+      this.anos = [...new Set([...this.anos, ...periodos.map((p) => p.ano)])].sort((a, b) => b - a)
+    })
   }
 
-  cargarCalendario2023(){
-    this.loader = true
-    this.calendario = this.generarCalendario(new Date().getFullYear());
-    this.loader = false
+  cambiarAno(ano: number) {
+    this.calendario = this.generarCalendario(ano)
+    this.cambiarMes({ value: this.mesSeleccionado })
   }
 
   generarCalendario(year: number): any {

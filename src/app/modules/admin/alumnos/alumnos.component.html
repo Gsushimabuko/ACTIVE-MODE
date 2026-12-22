@@ -2,18 +2,28 @@
   <header class="am-encabezado">
     <div class="am-titulos">
       <h1 class="am-h1">Alumnos</h1>
-      <p class="am-sub">Quién tiene clase cada día: elige el mes y el día.</p>
+      <p class="am-sub">Quién tiene clase cada día: elige el mes, el año y el día.</p>
     </div>
-    <label *ngIf="calendario" class="am-campo mes-selector">
-      <span class="am-sr">Mes</span>
-      <span class="am-campo__control">
-        <select (change)="cambiarMes({ value: $any($event.target).value })">
-          <option value="" disabled [selected]="!mesSeleccionado">Selecciona el mes</option>
-          <option *ngFor="let m of nombresMeses" [value]="m" [selected]="m === mesSeleccionado">{{ enEspanol(m) }} {{ calendario.year }}</option>
-        </select>
-        <span class="am-icon am-campo__flecha" aria-hidden="true">expand_more</span>
-      </span>
-    </label>
+    <div class="filtros">
+      <label class="am-campo">
+        Mes
+        <span class="am-campo__control">
+          <select (change)="cambiarMes({ value: $any($event.target).value })">
+            <option *ngFor="let m of nombresMeses" [value]="m" [selected]="m === mesSeleccionado">{{ enEspanol(m) }}</option>
+          </select>
+          <span class="am-icon am-campo__flecha" aria-hidden="true">expand_more</span>
+        </span>
+      </label>
+      <label class="am-campo">
+        Año
+        <span class="am-campo__control">
+          <select (change)="cambiarAno(+$any($event.target).value)">
+            <option *ngFor="let a of anos" [value]="a" [selected]="a === calendario.year">{{ a }}</option>
+          </select>
+          <span class="am-icon am-campo__flecha" aria-hidden="true">expand_more</span>
+        </span>
+      </label>
+    </div>
   </header>
 
   <div class="contenido">

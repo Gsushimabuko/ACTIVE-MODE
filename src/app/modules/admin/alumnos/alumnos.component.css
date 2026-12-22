@@ -1,9 +1,7 @@
-.mes-selector {
-  min-width: 220px;
-}
-
-.mes-selector select {
-  height: 40px;
+.filtros {
+  display: grid;
+  grid-template-columns: 160px 112px;
+  gap: 12px;
 }
 
 .contenido {
